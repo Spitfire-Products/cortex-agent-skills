@@ -76,6 +76,10 @@ cortex --new "Search your conversation history for what we discussed about cachi
 ```
 
 ### Introspection (no prompt needed)
+> 🔴 VERIFIED 2026-11-14 against bin/cortex.js: the bin handles only `--help --json --new --quiet --sessions --shutdown --stats --tmux
+> --version --yolo` (+ `--resume ID`, `-m`). `--list-models`, `--list-tools`, `--context`, `--cache-metrics`, `--export` below are NOT
+> handled by the bin any more — an unknown flag is sent to the MODEL as the prompt (a real turn, real tokens). Use the subcommands
+> (`cortex models`, `cortex tools`, `cortex context` …) or the server endpoints instead.
 ```
 --list-models        Models grouped by provider
 --list-tools         All 31 tools with descriptions

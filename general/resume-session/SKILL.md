@@ -15,11 +15,13 @@ breadth; the resume memory is the durable, agent-authored counterpart.
 | trigger | what you do |
 |---|---|
 | hook says `CONTEXT-PRESSURE` (≈85% / 92% of the window) | STOP new work; run §3 (write/refresh the resume memory NOW); then continue |
-| hook says `POST-COMPACTION` / `SESSION-START (resume)` | run §4 (rebuild): read the resume memory FIRST, load the skills it names, verify live state against primaries |
+| hook says `COMPACT-PREP` (≈95%, below the ~97.6% auto-compaction wall) | the operator's standing directive (11-14): "in alignment with the resume-session skill guidelines prepare for immediate auto compaction with only one chained bash call and if possible end the turn with a /compact guide prompt that covers all the skills, docs, memories, and index pointers needed to rebuild full context after compaction." → ONE chained Bash call writes the §0a-COMPACT-HANDOFF checkpoint + MEMORY.md line; then END THE TURN with a fenced `/compact <guide>` naming every skill, doc/ledger, memory file, the resume path + section and index pointers. No other work first. |
+| hook says `POST-COMPACTION` / `SESSION-START (resume)` | run §4 (rebuild): **§4 step 0 first — re-arm the crons and run `onboard-check.py`**, then read the resume memory, load the skills it names, verify live state against primaries |
 | hook says `FRESH SESSION (startup/clear)` | do NOT run §4 (operator rule 2026-09-24: the wake protocol is for a continued context only); take the new request; read the entry-point memory only if the operator asks to continue prior work |
 | before a long autonomous stretch (operator asleep / away) | §3 + write the operator's instructions VERBATIM into the memory (a "work order" block) |
 | after a milestone (release shipped, run adjudicated, decision recorded) | §3 delta: update the state block, don't rewrite history |
 | end of session | §3 + make sure MEMORY.md's line for it says "CURRENT ENTRY POINT" and supersedes the previous one |
+| the session JSONL is too big (≳ 500 MB, or crashes / slow resumes / 100+ compactions) or the operator asks for a clean session | §3b SESSION HANDOFF — retire the session, continue in a FRESH one |
 
 ## 2. What a resume memory MUST contain (the template)
 Frontmatter: `name`, `description` (a one-paragraph state summary — this is what recall shows; make it the executive summary
@@ -67,7 +69,45 @@ Rules of content:
    archive in time). Each auto-compaction then resumes from a small file that carries the salient points forward instead of a delta on top of
    40 stale blocks. The post-compact hook now injects a ROLL instruction when the file is over the cap. (09-10c grew to 421 KB / 39 blocks.)
 
+## 3b. SESSION HANDOFF — retiring a session into a fresh one (operator 2026-11-14: session faee1cf3 hit 879 MB / 244 compactions)
+A compaction keeps the same session file growing forever; a handoff ends it. The fresh session gets the same context from the same
+sources a compaction resume uses — memory and primaries first — so very little is lost: the in-window narrative was already gone at
+the last compaction anyway. **The memory is the handoff; the compaction summary is only a cross-check.**
+1. **Checkpoint (§3) as a ROLL**: a new dated resume file, fully self-contained. §0a = ONE block PER OPEN ITEM (lettered A, B, …): state with
+   commit/version/path → the exact next command → done-when. Add §0c OVERALL GOALS (point at the mission ledger, status per phase) and
+   §0d OPERATOR DECISIONS (one line + recommendation each). Uncommitted working-tree state is listed explicitly per item. Verify every path.
+2. **Durable items get their own memory/ledger**: if an open item outlives the next session (a mission phase, a standing job, a design
+   decision), its detail belongs in its project memory or the mission ledger, and the resume block just points there. Don't copy it.
+3. **Extract the old session's cheap artifacts**: `bash .claude/skills/resume-session/scripts/handoff-extract.sh <session-id>` →
+   `.claude/handoff/<date>-<sid8>/` (last 2 compaction summaries, files touched since the last boundary, last user prompts, README with
+   path/size/compaction count). It tolerates a torn last line (crashed write). Name this dir + the session id in the resume §0.
+4. **Repoint the index**: the MEMORY.md line → the new file ("CURRENT ENTRY POINT — SESSION HANDOFF …"); the old file becomes HISTORY ONLY.
+5. **Re-home what dies with the process**: background tasks of the old session are gone; standing jobs run under job.sh and survive, but a
+   VM restart kills them — list what must be running in §0 step 4.
+6. **Optional `/compact <guide>` before quitting**: only worth it if work has happened since the last compaction that the checkpoint did not
+   capture. It just adds a newer summary for step 3 to extract. Never a substitute for 1–4.
+7. **Start fresh**: the operator quits the old session and runs `claude` (NOT `--continue` / `--resume` — that reopens the giant file), then
+   pastes the HANDOFF PROMPT below. A FRESH-SESSION start normally skips §4; the prompt explicitly asks for it.
+8. **After the fresh session is confirmed working**: the retired JSONL can be gzipped in place (an operator decision — disk quota).
+   Retrieval of a specific fact from it stays the field-projected jq of §5.1 (`zcat … | jq` once gzipped).
+HANDOFF PROMPT (fill the file + session id):
+```
+SESSION HANDOFF — continue prior work. Load skill resume-session and follow §4 (step 0 first: re-arm crons + onboard-check).
+Entry point: memory/session-resume-<date><x>.md (CURRENT ENTRY POINT in MEMORY.md); load every skill its §0 names, read its §0a items,
+§0c goals, §0d decisions. Old session <session-id> is RETIRED: never read its JSONL whole; its extracts are in .claude/handoff/<dir>/
+(summaries.md = cross-check only, the resume memory wins). Verify live state against primaries, report where things stand in PT,
+then continue item A.
+```
+
 ## 4. Rebuilding context after compaction / session change (in this order)
+0. **RE-ARM + CONFIRM THE TEAM CHECKLIST FIRST (operator 2026-11-14, every agent-home machine).** Crons expire with the session
+   (and after 7 days) and hooks can be disturbed by an update or a settings rewrite, so before resuming ANY work: run CronList; arm every
+   cron `agent-home/crons.json` lists for your role (`~/.agent-home-role`) that is missing — CronCreate with its `cron` and its `prompt`
+   VERBATIM, recurring true (client: `[idle cache-warm]`, `[session-monitor-peer]`, `[mail poll]`; home: `[idle cache-warm]`,
+   `[session-monitor]`, `[work-loop]`, `[sentinel-daily]` + the `[desktop-feedback loop]` mail loop from `.claude/hooks/mail-loop-prompt.txt`);
+   then run `python3 ~/agent-home/scripts/onboard-check.py --crons "<the tags CronList now shows>"` and fix every FAIL (re-run
+   `setup-client.py` / `sync.py`, restart Claude Code for settings/hook changes) — add `--mail` to confirm to home whenever something
+   had to be fixed. The full checklist is `agent-home/ONBOARDING.md`. Only then continue with step 1.
 This is the WAKE PROTOCOL of the `pm-wake-loop` skill applied to a single-session resume (load that skill too when the
 session owns a mission with durable workers — bench fleets, STDB runs, training jobs):
 1. **ORIENT from the ledger, not the summary**: `MEMORY.md` → the CURRENT ENTRY POINT resume memory → §0 PROTOCOL, §0a
@@ -98,7 +138,7 @@ Retrieve before you reconstruct. Three primaries, cheapest first:
    [[resume-session-reasoning-extraction-safeguard]]). Project only the field you need:
    - a tool invocation: `jq -rc 'select(.type=="assistant").message.content[]?|select(.type=="tool_use").input.command // empty' <session>.jsonl | grep doctrine-mine | sort -u`
    - a tool result / error text: `jq -rc 'select(.type=="user").message.content[]?|select(.type=="tool_result").content' <session>.jsonl | grep -i "error\|<pattern>"`
-   The file is segmented by `"subtype":"compact_boundary"` lines; `grep -c compact_boundary <session>.jsonl` counts the
+   The file is segmented by `"subtype":"compact_boundary"` lines; `grep -c '"subtype":"compact_boundary"' <session>.jsonl` counts the
    segments. Prefer the canon store (§5.2, scrubbed) or the harness `SearchConversationHistory` tool over a raw read.
 2. **The canon store** (skill `canon-store`; the operator also calls it the nexus-canon skill) — the provider-neutral,
    append-only capture of every harness session as JSONL in a git repo, with `cortex canon list | pull | translate | graph`
@@ -110,7 +150,9 @@ Never assert a fact you cannot cite to one of these; say "not recorded" and stop
 
 ## 6. Hooks that drive this skill (configured in `.claude/settings.json`, scripts in `.claude/hooks/`)
 - `context-watch.py` (UserPromptSubmit + PostToolUse): estimates the live context from the transcript bytes after the
-  last compaction boundary and injects `CONTEXT-PRESSURE` notices at 85% and 92% of the window → run §3 immediately.
+  last compaction boundary and injects `CONTEXT-PRESSURE` notices at 85% and 92% of the window → run §3 immediately, and the `COMPACT-PREP` notice at 95%
+  (`CONTEXT_WATCH_COMPACT_PREP`) → the one-call checkpoint + `/compact` guide (§1 row). The operator asked for "98%"; auto-compaction was
+  measured firing at 97.6% (2026-11-14), so the tier sits at 95% to fire first.
   Tunables: env `CONTEXT_WATCH_WINDOW` (tokens, default 1000000), `CONTEXT_WATCH_BYTES_PER_TOKEN` (default 4).
 - `post-compact.py` (PostCompact + SessionStart): injects `POST-COMPACTION` / `SESSION-START` with the path of the
   current resume memory → run §4 before anything else. Also emits `SETTINGS GUARD` when either guard below is missing.
@@ -152,3 +194,17 @@ is worth more than the tool call it delays.
 [[feedback-post-compaction-rebuild]] ·
 [[feedback-checkpoint-before-autocompaction]] · [[feedback-retrieve-before-reconstruct]] · [[feedback-stop-dont-thrash]] ·
 [[memory-archive-index-system]] · [[feedback-times-in-pacific]]
+
+## 3c. SPLITTING A LARGE SESSION FILE (operator 2026-11-15: "build the session splitter first and split up the files")
+`python3 .claude/skills/resume-session/scripts/session-split.py <session.jsonl> [--closed-only]` → `.claude/session-archive/<sid>/`:
+`part-NNN.jsonl.gz` cut AT each compaction boundary (part 0 = session start; every later part opens with its own compaction summary) +
+`index.json` / `index.md` (lines, byte range, raw sha256 + size, first/last timestamp, record counts, first prompt, trigger + pre→post tokens,
+summary 600 chars). Streams line by line; verifies the parts reassemble byte-identically (sha256) before reporting OK; NEVER touches the
+original; refuses a file written in the last 30 min unless `--closed-only` (splits up to the last boundary, the live tail stays); refuses when
+the output would leave < 800 MB of quota. Find a fact in a split session: read `index.md`, pick the part by time/prompt, then
+`zcat part-NNN.jsonl.gz | jq` with the field-projected reads of §5.1 (never whole records).
+First run 2026-11-15: b7e72a9b 206.8 MB → 31 parts / 61.7 MB gz; faee1cf3 921.9 MB → 75 parts / 294.4 MB gz (≈3.3×, image blobs compress
+poorly), both verified. COUNT TRAP: `grep -c compact_boundary` counts every line that MENTIONS the word (faee1cf3: 245 lines, 74 real
+boundaries — 90 user, 61 api-request-blob, 12 assistant, 8 attachment records mention it); count with the `"subtype":"compact_boundary"` form.
+What happens to the ORIGINALS (keep / gzip / delete) is an operator decision taken after the parts are verified.
+

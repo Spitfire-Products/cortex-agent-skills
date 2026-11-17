@@ -29,7 +29,7 @@ Every skill directory found in the workspace and what happened to it.
 | general | `best-of-n` | `omniclaude-v4/.cortex/skills/best-of-n` | 3 KB |
 | general | `canon-store` | `.claude/skills/canon-store` | 18 KB |
 | general | `claude-code-experiments` | `.claude/skills/claude-code-experiments` | 70 KB |
-| general | `claude-code-variables` | `.claude/skills/claude-code-variables` | 22996 KB |
+| general | `claude-code-variables` | `.claude/skills/claude-code-variables` | 25654 KB |
 | general | `execute` | `.claude/skills/execute` | 9 KB |
 | general | `grounded-research` | `.claude/skills/grounded-research` | 3 KB |
 | general | `huggingface-spaces` | `.claude/skills/huggingface-spaces` | 91 KB |
@@ -38,7 +38,7 @@ Every skill directory found in the workspace and what happened to it.
 | general | `pdf-documents` | `omniclaude-v4/.cortex/skills/pdf-documents` | 105 KB |
 | general | `pm-wake-loop` | `.claude/skills/pm-wake-loop` | 4 KB |
 | general | `resume-analyst` | `omniclaude-v4/.cortex/skills/resume-analyst` | 12 KB |
-| general | `resume-session` | `.claude/skills/resume-session` | 15 KB |
+| general | `resume-session` | `.claude/skills/resume-session` | 34 KB |
 | general | `scope` | `.claude/skills/scope` | 4 KB |
 | general | `spacetimedb-cli` | `.agents/skills/spacetimedb-cli` | 9 KB |
 | general | `spacetimedb-concepts` | `.agents/skills/spacetimedb-concepts` | 20 KB |
