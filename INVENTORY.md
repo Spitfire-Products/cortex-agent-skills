@@ -8,7 +8,7 @@ Every skill directory found in the workspace and what happened to it.
 |---|---|---|---|
 | cortex | `autoresearch` | `.agents/skills/autoresearch` | 32 KB |
 | cortex | `candidate-model-onboarding` | `.claude/skills/candidate-model-onboarding` | 22 KB |
-| cortex | `cortex` | `.agents/skills/nexus-cortex-harness` | 81 KB |
+| cortex | `cortex` | `.agents/skills/nexus-cortex-harness` | 83 KB |
 | cortex | `cortex-bench` | `.agents/skills/cortex-bench` | 50 KB |
 | cortex | `cortex-shipped` | `omniclaude-v4/.cortex/skills/cortex` | 48 KB |
 | cortex | `cortex-subagent` | `omniclaude-v4/.cortex/skills/cortex-subagent` | 7 KB |
@@ -27,13 +27,13 @@ Every skill directory found in the workspace and what happened to it.
 | general | `assemble-plugins` | `.claude/skills/assemble-plugins` | 3 KB |
 | general | `assemble-skills` | `.claude/skills/assemble-skills` | 9 KB |
 | general | `best-of-n` | `omniclaude-v4/.cortex/skills/best-of-n` | 3 KB |
-| general | `canon-store` | `.claude/skills/canon-store` | 18 KB |
-| general | `claude-code-experiments` | `.claude/skills/claude-code-experiments` | 70 KB |
-| general | `claude-code-variables` | `.claude/skills/claude-code-variables` | 25654 KB |
+| general | `canon-store` | `.claude/skills/canon-store` | 19 KB |
+| general | `claude-code-experiments` | `.claude/skills/claude-code-experiments` | 110 KB |
+| general | `claude-code-variables` | `.claude/skills/claude-code-variables` | 34242 KB |
 | general | `execute` | `.claude/skills/execute` | 9 KB |
 | general | `grounded-research` | `.claude/skills/grounded-research` | 3 KB |
 | general | `huggingface-spaces` | `.claude/skills/huggingface-spaces` | 91 KB |
-| general | `leanrea` | `.claude/skills/leanrea` | 23 KB |
+| general | `leanrea` | `.claude/skills/leanrea` | 27 KB |
 | general | `nexus-rea` | `.claude/skills/nexus-rea` | 28 KB |
 | general | `pdf-documents` | `omniclaude-v4/.cortex/skills/pdf-documents` | 105 KB |
 | general | `pm-wake-loop` | `.claude/skills/pm-wake-loop` | 4 KB |

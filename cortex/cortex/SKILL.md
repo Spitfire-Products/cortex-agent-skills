@@ -157,6 +157,19 @@ curl -s http://localhost:4000/v1/messages \
 
 Read, Write, Edit, Bash, BashOutput, KillShell, Grep, Glob, WebSearch, WebFetch, Task, TodoWrite, AskUserQuestion, ExitPlanMode, NotebookEdit, SlashCommand, Skill, SearchConversationHistory, GetConversationSegment, ListCompactionBoundaries, RequestHistoricalContext, ListSessions, LoadSession, CreateArtifactTool, InteractWithSandbox, ModifySandbox, InspectSandbox, StopSandbox, WorkspaceManager, PRAgent, TmuxSession
 
+## Browser session-cookie VAULT — `/signins` / `cortex browser-secrets` (SHIPPED, do NOT rebuild)
+A built+published feature (nexus-cortex 4.139.5; vault T1–T4). Captures a SITE's browser **session cookies** into an encrypted per-machine vault
+(`~/.cortex/session-vault.enc`, AES-256-GCM via the secrets-vault primitives; values NEVER reach the model/shell) and releases them into the LOCAL
+agent browser on demand — so the harness can act on a site you're signed into WITHOUT the password. ⚠ Distinct from the harness `LoadSession` tool
+(that loads a prior CONVERSATION) and from `/session` (the conversation manager). The cookie vault is **`/signins`** (interactive) / **`cortex
+browser-secrets <list|import|grant|clear|revoke>`** (headless):
+- `import` reads a Chrome-family cookie DB (terminal-only, an agent's shell cannot), lists sites, imports the picked ones (`--sensitive` to include
+  sensitive cookies). Per-machine: a vault imported on the Mac is usable only there (the release + any pull run on that machine).
+- `grant <site>` = standing "always" approval (scheduled/auto tasks release without the ask once/session/always prompt); release = the browser's
+  `load_session` (browser package `local.ts` + MCP) → CDP `Network.setCookies`, gated by a single-use owner-only ticket.
+- Docs: `docs/saved-signins.md` (full flow) + `docs/user-guide.md`. Code: `packages/core/src/config/session{Vault,Import,Release,LoadTool}.ts`.
+  Use it (not a hand-rolled cookie grab) whenever an agent needs a logged-in session to a site — e.g. pulling the SpacetimeDB console usage page.
+
 ## .env Configuration
 
 **🔴 LOADING + PRECEDENCE (verified 2026-08-28, `packages/core/src/config/SettingsLoader.ts` `bootstrapEnv`).**

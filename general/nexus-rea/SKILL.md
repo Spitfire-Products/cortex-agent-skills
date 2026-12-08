@@ -76,3 +76,5 @@ note) · 5. Data model (fields seen in props and responses) · 6. Gap table vs o
 ## Files
 `scripts/react-hook-shim.js` (pre-load; 2.6 KB) · `scripts/bippy-lite.js` (one-shot fiber probe; 10 KB) · `scripts/react-inventory.js`
 (the inventory; 3.6 KB) · `scripts/react-inventory.py` (the no-server runner) · `THIRD_PARTY_NOTICES.md` (leanrea MIT; bippy naming).
+
+**Comparing the SPA CHART with FXCM Trading Station / Marketscope:** the Marketscope side (what it does, with evidence tags and the open decode queue) is skill `ts-marketscope-rea` (`patches/macbook/chart-parity/*-SPEC.md`); use this skill's layer B for the SPA side and record each difference against a spec row.

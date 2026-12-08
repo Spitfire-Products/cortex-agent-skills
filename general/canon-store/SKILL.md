@@ -220,3 +220,9 @@ flock-guarded, `--if-due` = 6h). The deterministic legs are the `tsx` scripts un
   only the verification lint; run `.github/scripts/canon-verify.mjs <base> HEAD` locally when a check is wanted.
 - Rule: never add or re-enable CI on this repo without estimating minutes/month (runs × billed minutes per job). Memory:
   [[gh-actions-budget-canon-verify]].
+
+## DELTA 2026-12-05 — split store: home = sparse sync-only, the Storage repl hosts the full store
+Cause: the workspace btrfs cap (50 GiB; `df` shows the 256 GB disk) left <3 GB free, so canon-cron's headroom guard refused every sync (store stale 11-22 → 12-05). Fix (LOCAL ONLY, no package change): `.canon/ROLE`=`sync-only` makes canon-cron.sh run only the sync leg against a sparse clone and kick the Storage repl (c5132b40, picard) where `~/canon-run.sh` does fetch → translate → graph (+commit/push; deploy-key auth; log `~/canon-run.log`). Full store, archive and heavy reads → Storage; home greps only native/ for its own machine. Details + revert: memory `project-cleanup-2026-12-05`.
+
+## DELTA 2026-12-05 (b) — stored bytes are scrubbed LENGTH-PRESERVING
+A secret in stored session/file bytes becomes the same number of `*` (`scrubStoredBytes`, canonSync.ts; commit 2fd6b6508, unreleased); `scrubSecrets` (graph labels, logs) still uses `[redacted:<kind>]`. Old parts keep their legacy tags and stay sealed (`normRedaction` in canonSegments.finishRealign). Rollback: `CANON_SCRUB_MODE=tag`. The local transcript hook scrub-transcript-secrets.py is length-preserving too and skips the live session. Details: memory `project-cleanup-2026-12-05`.
