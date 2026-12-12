@@ -434,3 +434,16 @@
 {"event": "experiment_resumed", "experimentId": "cai_giggly_dream", "ts": "2026-12-12T15:19:58Z", "version": "2.1.346"}
 {"event": "experiment_resumed", "experimentId": "tengu_typed_trinket_experiment", "ts": "2026-12-12T15:19:58Z", "version": "2.1.346"}
 {"event": "experiment_resumed", "experimentId": "ultrareview_cli_nudges", "ts": "2026-12-12T15:19:58Z", "version": "2.1.346"}
+{"event": "experiment_ended", "experimentId": "cai_giggly_dream", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "precomputed-compaction-v7", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_amber_prism", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_clever_orbit_experiment", "last_variationId": 0, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_dazzling_platypus_experiment", "last_variationId": 0, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_keen_pudding_experiment", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mcp_subagent_prompt-public", "last_variationId": 0, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_gray_experiment", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_melody_experiment", "last_variationId": 0, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_plank_river_frost", "last_variationId": 0, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_radiant_fox_experiment", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_typed_trinket_experiment", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "ultrareview_cli_nudges", "last_variationId": 1, "ts": "2026-12-12T16:28:43Z", "version": "0.118.1"}

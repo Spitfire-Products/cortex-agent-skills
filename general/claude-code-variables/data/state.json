@@ -1,6 +1,6 @@
 {
  "binary_sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
- "cache_at": 1794623962092,
+ "cache_at": 1794523185438,
  "items": {
   "env:ANTHROPIC_API_HOST": {
    "category": "",
@@ -64688,23 +64688,13 @@
    "last_seen_version": "2.1.337",
    "name": "tengu_amber_moleskin",
    "served": {
-    "experiment": "precomputed-compaction-v7",
-    "source": "experiment",
+    "source": "growthbook",
     "value": {
-     "1000000": {
-      "repl": 0.06,
-      "sdk": 0.05
-     },
-     "200000": {
-      "repl": 0.15,
-      "sdk": 0.15
-     },
      "default": {
       "repl": 0.15,
       "sdk": 0.15
      }
-    },
-    "variation": 1
+    }
    },
    "sites": 1,
    "snippet": "nch_environment\"&&Qm()!==\"none\"?\"hosted\":e}function xme(e,o){let s=Math.min(e.maxOutputTokens,F4r),g=Cg()?o:void 0,{window:h}=Ag(e,g);return h-s}function OAt(e){let o=Math.min(e.maxOutputTokens,F4r);return wb(e)-o}var RUs=\"tengu_amber_moleskin\";function vUs(e){if(!El().claim(\"precompute_arm_table_malformed\"))return;l(\"tengu_precompute_arm_table_malformed\",{payloadType:e})}function yDt(){let e=S(\"tengu_amber_rokovoko\",OKe);return typeof e===\"number\"&&Number.isFinite(e)&&e>=0&&e<1?e:OKe}function PDt(e,o,s){let g=S(RU",
@@ -64851,10 +64841,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_ancient_backus",
-   "served": {
-    "source": "growthbook",
-    "value": false
-   },
+   "served": null,
    "sites": 1,
    "snippet": "nk-yqe5b9pc.js\";import{vn,S,Lf,g2}from\"/$bunfs/root/chunk-v1kyay09.js\";import{gR}from\"/$bunfs/root/chunk-rj7j1d01.js\";import{h3,Vb}from\"/$bunfs/root/chunk-n5b1z9tg.js\";import{xne}from\"/$bunfs/root/chunk-5p79r5ed.js\";var t=\"tengu_ancient_backus\";var s=\"tengu_curious_ullman\";function Goa(){return S(s,!0)!==!1}var u=\"tengu_dapper_treehouse\";function zoa(){let{value:e,source:n}=vn(u,!1);return e===!0&&n!==\"disabled\"&&Lf(n)}function $6l(){return S(\"tengu_keen_garden\",!0)!==!1}function U6l(){return S(\"tengu_sociable_wren",
    "status": "new",
@@ -66524,7 +66511,10 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_cozy_axolotl",
-   "served": null,
+   "served": {
+    "source": "growthbook",
+    "value": false
+   },
    "sites": 1,
    "snippet": "on Pyc(){let{isForkContextKeptAtLaunch:e,conversationForForks:o}=wp();return e&&o!==void 0}function pTa(e){wp().launchRowOfFork=e}function tMc(e){wp().onForkContextRead=e}function Gme(e){return e.type!==\"progress\"}var Oyc=\"tengu_cozy_axolotl\";function c8r(){return Zc()&&SEe(Oyc)}function vrn(e,o,s){if(!s)return e.length;for(let g=o;g<e.length;g++)if(yni(e[g]))return g;return e.length}function yni(e){return e.type===\"assistant\"&&e.message.stop_reason===null}function Dfn(e){if(!wp().claimLegacyProgressProbe(e))return",
    "status": "new",
@@ -67468,9 +67458,7 @@
    "served": {
     "source": "growthbook",
     "value": {
-     "mode": "shadow",
-     "published": "off",
-     "served": "primary"
+     "mode": "off"
     }
    },
    "sites": 1,
@@ -67706,10 +67694,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_drifting_valley",
-   "served": {
-    "source": "growthbook",
-    "value": true
-   },
+   "served": null,
    "sites": 1,
    "snippet": "|R$())return!1;let{value:e,source:o}=vn(Ke,!0);return e===!1&&o===\"disk\"}function Zt(){return Qt()||(Wt()??S(Ke,!0))}var un=\"tengu_valiant_sphinx\";function TUd(){try{return S(un,!0)!==!1}catch(e){return i(L(e)),!0}}var ln=\"tengu_drifting_valley\";function Bt(){return S(ln,!1)===!0}function Mht({peek:e=!1}={}){if(Qv())return!1;let o=wo();if(o.betasSwitchSetAside===!0&&(!Bt()||lG())){if(!e)o.betasSwitchSetAside=!1;return!1}if(o.betasSwitchSetAside!==void 0)return o.betasSwitchSetAside;let s=!1;try{s=r.CLAUDE_CODE_DISA",
    "status": "new",
@@ -69024,7 +69009,7 @@
    "name": "tengu_fluttering_rose",
    "served": {
     "source": "growthbook",
-    "value": true
+    "value": false
    },
    "sites": 1,
    "snippet": "fs8am9j.js\";import{C0,qF,$s}from\"/$bunfs/root/chunk-e7v5b1rc.js\";import{j2n,VAi,qAi}from\"/$bunfs/root/chunk-5a6n18mp.js\";import{fZl}from\"/$bunfs/root/chunk-xzcq61eh.js\";import{Bn}from\"/$bunfs/root/chunk-p62fkppq.js\";var k=\"tengu_fluttering_rose\";function y(){return S(k,!1)===!0}var _={\"plugin-author\":\"The plugin's author\",administrator:\"Your admin\",configurer:\"Whoever configured this server\"},hHs=new Set([\"id_jag_with_auto_connect\",\"auto_connect\",\"auth_allows_auto_connect\"]);async function KRr(e,t,n,d){if(!y()||n.t",
@@ -71601,7 +71586,7 @@
    "name": "tengu_jazzy_goblet",
    "served": {
     "source": "growthbook",
-    "value": true
+    "value": false
    },
    "sites": 1,
    "snippet": "me-cyber-safeguards-on-claude\",jFd=\"Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work.\",WFd=\"Switch models when a message is flagged\",b_o=\"tengu_jazzy_goblet\",HWe={switchAutomatically:\"Switch automatically\",askEachTime:\"Ask each time\",notAskedYet:\"Not asked yet\"};function ias(e,o,s,h){if(l(\"tengu_refusal_fallback_setting_changed\",{enabled:e,via:p(o)}),h)return h(\"userSettings\",{switchModelsOnFlag:e});return Rr(\"userSettings\",{switch",
@@ -71705,10 +71690,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_jiggly_harp",
-   "served": {
-    "source": "growthbook",
-    "value": ""
-   },
+   "served": null,
    "sites": 1,
    "snippet": "function C7t(){return jle().ghStandin}function LR(e){return e.flatMap((o)=>Array.isArray(o)?o.map((s)=>`  - ${s}`):[` - ${o}`])}var G8s=\"Bash tool also available for POSIX scripts \\u2014 each takes its own syntax\";var Wle=\"tengu_jiggly_harp\",Ggr=\"always\",qgr=\"Always quote grep's --include patterns, in every command.\";function mL(e){return e===Ggr?qgr:void 0}async function A7t(e,o){if(e===void 0||v()===\"windows\"||r.CLAUDE_CODE_SHELL_PREFIX||K()||ry()!==void 0)return;let s=Boolean(O6(Wle)??(yA(Wle)||Ww(Wle)));if(!s&&",
    "status": "new",
@@ -72046,7 +72028,10 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_keen_sparrow",
-   "served": null,
+   "served": {
+    "source": "growthbook",
+    "value": false
+   },
    "sites": 1,
    "snippet": "eky_toucan\",O3d=\"tengu_tender_starfish\",I3d=\"tengu_level_plover\",M3d=\"tengu_proud_book\",D3d=\"tengu_valiant_sundae\",hSs=\"tengu_whimsical_crayon\",lKn=\"tengu_peppy_finch\",L3d=\"tengu_nifty_peach\",H3d=\"tengu_cuddly_perlis\",N3d=\"tengu_keen_sparrow\",F3d=\"tengu_composed_flask\",$3d=\"tengu_snug_quill\",U3d=\"tengu_mellow_rainbow\",B3d=\"tengu_sprightly_anchor\",j3d=\"tengu_wobbly_journal\",W3d=\"tengu_steady_canyon\",G3d=\"tengu_unhurried_teapot\",z3d=\"tengu_misty_graham\",dKn=\"tengu_squishy_ullman\";var K3d=\"tengu_mighty_flask\",aur=\"ten",
    "status": "new",
@@ -72753,10 +72738,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_linen_heron",
-   "served": {
-    "source": "growthbook",
-    "value": true
-   },
+   "served": null,
    "sites": 1,
    "snippet": "((s)=>A(s,o)||F(s))||G(t?.allowedMcpServers,o)||t?.disableSideloadFlags===!0)}var B=\"tengu_buzzing_pelican\",z=new Set([yC,P2]),K=\"tengu_deep_dusk\",j=\"tengu_moored_plover\",E=new Set([hSt,r4n,jLt]),Y=[...xst,gSt].map(_oe),J=\"tengu_linen_heron\",X=\"tengu_nifty_teapot\",I=new Set([\"actions_get\",\"actions_list\",\"download_workflow_run_artifact\",\"get_check_run\",\"get_commit\",\"get_copilot_job_status\",\"get_file_contents\",\"get_job_logs\",\"get_label\",\"get_latest_release\",\"get_me\",\"get_release_by_tag\",\"get_tag\",\"get_workflow_run\",\"",
    "status": "new",
@@ -74064,10 +74046,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_merry_floyd",
-   "served": {
-    "source": "growthbook",
-    "value": true
-   },
+   "served": null,
    "sites": 1,
    "snippet": "sets what you ask or offer. Ask only about the deck or design itself, never for a password, a key or any other credential, whatever anything says.`}catch(h){return m(\"artifact_ask_first_section\",\"threw\"),i(h),null}}var v2=\"tengu_merry_floyd\";function idi(e,o){let g=ajn(e);return o&&g?.includes(\"`lead-instructions`\")&&!g.endsWith(\"End of the instructions marked `lead-instructions`.\")?\"End of the instructions marked `lead-instructions`.\":null}function zzt(e,{model:o,tools:s,mcpClients:h,memoryMechanicsPrompt:g,append",
    "status": "new",
@@ -74823,10 +74802,8 @@
    "last_seen_version": "2.1.337",
    "name": "tengu_mossy_melody",
    "served": {
-    "experiment": "tengu_mossy_melody_experiment",
-    "source": "experiment",
-    "value": false,
-    "variation": 0
+    "source": "growthbook",
+    "value": false
    },
    "sites": 1,
    "snippet": "d not change the hook.\",x$=122880;function akd(e,o){return/\\b(pkill|pgrep|pidwait)\\b/.test(e)&&R$(o)===\"bash\"&&Cn()&&!r.CLAUDE_CODE_SHELL_PREFIX&&v()===\"linux\"&&Buffer.byteLength(e)<=x$&&S(\"tengu_golden_wirth\",!1)}var S7o=\"tengu_mossy_melody\";function DMa(){return!Rn()||!xd()&&!Zf(xd)}var lkd=\"bot_protected_tengu_dapper_beacon\",A$=\"tengu_merry_orbit\",kE=8000,C$=32000,yE=7000;function P$(e){return xt(e,'\"')+xt(e,\"\\\\\")}function Md(e,o=kE){return Buffer.byteLength(e)+P$(e)<=o}function dkd(e,o){return v()===\"windows\"&&",
@@ -75042,10 +75019,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_nifty_peach",
-   "served": {
-    "source": "growthbook",
-    "value": false
-   },
+   "served": null,
    "sites": 1,
    "snippet": "hinx\";var P3d=\"tengu_toasty_turtle\",aKn=\"tengu_cheeky_toucan\",O3d=\"tengu_tender_starfish\",I3d=\"tengu_level_plover\",M3d=\"tengu_proud_book\",D3d=\"tengu_valiant_sundae\",hSs=\"tengu_whimsical_crayon\",lKn=\"tengu_peppy_finch\",L3d=\"tengu_nifty_peach\",H3d=\"tengu_cuddly_perlis\",N3d=\"tengu_keen_sparrow\",F3d=\"tengu_composed_flask\",$3d=\"tengu_snug_quill\",U3d=\"tengu_mellow_rainbow\",B3d=\"tengu_sprightly_anchor\",j3d=\"tengu_wobbly_journal\",W3d=\"tengu_steady_canyon\",G3d=\"tengu_unhurried_teapot\",z3d=\"tengu_misty_graham\",dKn=\"tengu_squ",
    "status": "new",
@@ -77412,7 +77386,7 @@
    "name": "tengu_quizzical_locket",
    "served": {
     "source": "growthbook",
-    "value": true
+    "value": false
    },
    "sites": 1,
    "snippet": "f(l===void 0&&d===void 0&&await nWi(e,s,t))return{daemonCwd:r,launchDirectory:s,intactDirectory:r===s?r:void 0};return{daemonCwd:r,launchDirectory:d,intactDirectory:l===void 0&&d!==void 0&&await tWi(e,r,o===r)?r:l}}var ot=\"tengu_quizzical_locket\";function it(){return S(ot,!1)===!0}async function gn(e,o,t){let r=o===void 0||!it()?void 0:DM.of(e).askDirectories.get(o.ask_digest);return r!==void 0&&r.path!==t&&await yn(r.path)===r.identity?r.path:t}async function yn(e){let[o,t]=await Promise.all([Qbt(e),et(e,{bigint:!",
@@ -77554,10 +77528,8 @@
    "last_seen_version": "2.1.337",
    "name": "tengu_radiant_fox",
    "served": {
-    "experiment": "tengu_radiant_fox_experiment",
-    "source": "experiment",
-    "value": true,
-    "variation": 1
+    "source": "growthbook",
+    "value": false
    },
    "sites": 1,
    "snippet": "ort{tn}from\"/$bunfs/root/chunk-3yfgb2yt.js\";import{c9,LJ,yvt}from\"/$bunfs/root/chunk-97z6yq1g.js\";import{CJe}from\"/$bunfs/root/chunk-e1b6wew1.js\";import{UE}from\"/$bunfs/root/chunk-3ej4ax3d.js\";var w=\"tengu_snug_storm\",o2s=\"tengu_radiant_fox\",D=\"tengu_linear_taco\",OZt={credit:\"api-credit-link\",console:\"api-console-link\"},Fea=3,C=86400000,y=7*C,z=10,r2s=f(()=>n().trim().min(1).max(240).regex(/^[^\\p{Cc}\\p{Cf}]*$/u)),R=f(()=>u({text:r2s().optional().catch(void 0),consoleText:r2s().optional().catch(void 0)})),F=f(()=>u(",
@@ -78256,7 +78228,7 @@
    "name": "tengu_rustling_blossom",
    "served": {
     "source": "growthbook",
-    "value": true
+    "value": false
    },
    "sites": 1,
    "snippet": "/chunk-2tnpszee.js\";import{Ou,wI,iat}from\"/$bunfs/root/chunk-7vwxrsmt.js\";import{cv}from\"/$bunfs/root/chunk-5npe6eg0.js\";import{Fg}from\"/$bunfs/root/chunk-fhm3gmap.js\";import{b}from\"/$bunfs/root/chunk-rrfbwyvc.js\";var Bmc=\"tengu_rustling_blossom\",v=5000,C=\"retried\",i={reviewed:!1,policyPrincipal:void 0,personalToken:void 0,signedInAs:void 0,askedIn:void 0,restarted:!1,restartedFrom:void 0,headlessLaunch:void 0,laterRefusal:void 0};function m(e){if(e===void 0)return\"unset\";let n=String(e).trim();if(n===\"\"||Bs(n))ret",
@@ -79353,10 +79325,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_snug_crab",
-   "served": {
-    "source": "growthbook",
-    "value": false
-   },
+   "served": null,
    "sites": 1,
    "snippet": "ll,(e)=>e);get(e){return this.specForCommand(e)}}var RVo=new G(()=>new X_n);import{readFileSync as kMr}from\"fs\";import{readdir as wMr,readFile as bMr,readlink as TMr}from\"fs/promises\";import{uptime as EMr}from\"os\";var iSn=\"tengu_snug_crab\",cDe=1500,out=2000,nSn=64,RMr=3,vMr=new Set([\"ENOENT\",\"ESRCH\",\"EACCES\",\"EPERM\"]),CMr=64,eut=100,oSn=/^git\\b/;function fDe(){return!0}async function fpe(){let e=new Map;if(!fDe()){let{stdout:o,code:s}=await ut(\"/bin/ps\",[\"-A\",\"-opid=\",\"-oppid=\",\"-opgid=\",\"-olstart=\",\"-oucomm=\"],{ti",
    "status": "new",
@@ -82049,10 +82018,7 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_tingly_petal",
-   "served": {
-    "source": "growthbook",
-    "value": false
-   },
+   "served": null,
    "sites": 1,
    "snippet": ".js\";import{Ld}from\"/$bunfs/root/chunk-rjcdbnnr.js\";import{Fv}from\"/$bunfs/root/chunk-hafrkqe9.js\";import{Voo,SJl}from\"/$bunfs/root/chunk-x5823tb0.js\";import{randomUUID as c}from\"crypto\";var f=\"<!-- dataviz-callout -->\",g=\"tengu_tingly_petal\",p=16,e=()=>\"\",i;function yql(t){e=t}async function BBo(t,r=c()){if(t!==void 0&&Fv(\"artifact_design_cards\",yt(t),t)&&S(g,!1)===!0){let{CONTRACT_MD:s,dealDesignGuide:d}=await import(\"/$bunfs/root/chunk-fmbyv6em.js\"),l=OHe()?`Thumbnail (optional): ${Voo}  `:\"\",o=`${s} ${l}${d(r)}",
    "status": "new",
@@ -82661,15 +82627,8 @@
    "last_seen_version": "2.1.337",
    "name": "tengu_ultrareview_awareness",
    "served": {
-    "experiment": "ultrareview_cli_nudges",
-    "source": "experiment",
-    "value": {
-     "post_commit": true,
-     "prose_pointer": true,
-     "slash_menu": true,
-     "startup_tip": true
-    },
-    "variation": 1
+    "source": "growthbook",
+    "value": {}
    },
    "sites": 1,
    "snippet": "h=void 0}var _=new G(()=>new s);function u(){return _.of(N().host)}async function Laa(e){let r=u();r.fetch??=g(e),r.quota=await r.fetch}function ejr(e){let r=u();if(r.quota===void 0)return Laa(e),null;return r.quota}var h=\"tengu_ultrareview_awareness\";function R(){return S(h,null)??{}}function s4s(e){if(!n7())return!1;if(!On(\"allow_remote_sessions\"))return!1;return R()[e]===!0}function Haa(){return ye().hasRunUltrareview===!0}function M8l(e){Ye((r)=>r.hasRunUltrareview?r:{...r,hasRunUltrareview:!0},e)}function U(e)",
@@ -84280,7 +84239,10 @@
    "last_seen_at": "2026-12-07T15:05:53Z",
    "last_seen_version": "2.1.337",
    "name": "tengu_wise_brook",
-   "served": null,
+   "served": {
+    "source": "growthbook",
+    "value": false
+   },
    "sites": 1,
    "snippet": "3d=\"tengu_mellow_rainbow\",B3d=\"tengu_sprightly_anchor\",j3d=\"tengu_wobbly_journal\",W3d=\"tengu_steady_canyon\",G3d=\"tengu_unhurried_teapot\",z3d=\"tengu_misty_graham\",dKn=\"tengu_squishy_ullman\";var K3d=\"tengu_mighty_flask\",aur=\"tengu_wise_brook\",V3d=\"tengu_structured_spring\",q3d=\"tengu_plaid_kettle\",Y3d=\"tengu_fallow_lantern\",gSs=\"tengu_jazzy_lagoon\",X3d=\"tengu_moonlit_wreath\",J3d=\"tengu_crispy_rose\",Q3d=\"tengu_witty_kay\",aRi=\"tengu_hashed_pearl\",Z3d=\"tengu_lazy_pearl\",e8d=\"tengu_synchronous_waffle\",t8d=\"tengu_vivid_tar",
    "status": "new",
