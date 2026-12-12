@@ -15,15 +15,14 @@ in its **live fiber tree**, and a minified bundle only becomes legible once the 
 and which `data-*` seams the app's own tests use. Runtime first, then static, then drive the UI for the authoritative lists.
 
 ## Rules
-1. **Read-only, public pages, no accounts, no bypasses.** Challenge walls are crossed only where the site serves the page to any visitor.
-2. **Seen vs inferred.** Every claim in the write-up is tagged: *seen* (a file, a response, a DOM read you can quote) or *inferred*.
-3. **Bound the work.** One inventory call ≤ 6,000 fibers; the chunk slice is the runtime-loaded list, never the whole CDN; scratch under a
+1. **Seen vs inferred.** Every claim in the write-up is tagged: *seen* (a file, a response, a DOM read you can quote) or *inferred*.
+2. **Bound the work.** One inventory call ≤ 6,000 fibers; the chunk slice is the runtime-loaded list, never the whole CDN; scratch under a
    quota-safe temp dir (`$TMPDIR/re/<name>`), delete when done.
-4. **Prop signatures over names.** Production builds minify component names; `Object.keys(memoizedProps)` sorted is a stable signature that
+3. **Prop signatures over names.** Production builds minify component names; `Object.keys(memoizedProps)` sorted is a stable signature that
    survives minification and groups the same component across the tree.
-5. **Main world.** The hook, the fiber expandos (`__reactFiber$…`) and `window` globals live in the page's MAIN JavaScript world. Stealth
+4. **Main world.** The hook, the fiber expandos (`__reactFiber$…`) and `window` globals live in the page's MAIN JavaScript world. Stealth
    drivers (Patchright) evaluate in an isolated world by default and see none of it — ask for the main world explicitly (below).
-6. **Hydration timing.** Detect React after hydration, not at `load` (2–4 s on heavy SPAs); a probe that runs early reports no React.
+5. **Hydration timing.** Detect React after hydration, not at `load` (2–4 s on heavy SPAs); a probe that runs early reports no React.
 
 ## Layer A — static (leanrea)
 Install leanrea beside this skill and follow its Router for bundles, binaries, apps, firmware. The two rows that matter for a web target:

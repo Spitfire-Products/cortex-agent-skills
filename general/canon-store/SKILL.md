@@ -226,3 +226,9 @@ Cause: the workspace btrfs cap (50 GiB; `df` shows the 256 GB disk) left <3 GB f
 
 ## DELTA 2026-12-05 (b) — stored bytes are scrubbed LENGTH-PRESERVING
 A secret in stored session/file bytes becomes the same number of `*` (`scrubStoredBytes`, canonSync.ts; commit 2fd6b6508, unreleased); `scrubSecrets` (graph labels, logs) still uses `[redacted:<kind>]`. Old parts keep their legacy tags and stay sealed (`normRedaction` in canonSegments.finishRealign). Rollback: `CANON_SCRUB_MODE=tag`. The local transcript hook scrub-transcript-secrets.py is length-preserving too and skips the live session. Details: memory `project-cleanup-2026-12-05`.
+
+## DELTA 2026-12-08 — read-only query verbs + history docs (nexus-canon ≥ 1.14), machine label (≥ 1.15)
+- New READ-ONLY verbs (`nexus-canon …` / `cortex canon …`): `find "<terms>" [--session id] [-n N] [--json]` (ranked, field-projected search of `native/`, newest first), `who <path>`, `related <path>`, `timeline <path>` (knowledge-graph queries over every `projects/*/graph.json`, working tree first then git objects — they never generate), `history-docs [--out dir]` (builds the small history documents recall searches). On a sparse store the graph verbs read from git objects and are slow (macbook: `who` 40 s vs 1.4 s with graphs on disk).
+- `graph` (generation) is unchanged and still must NOT be run on a sync-only machine (`graph --help` executes).
+- Machine label in a shared store: `CANON_MACHINE_LABEL`, else the first line of `~/.canon/machine-label`, else `workspace`. The package no longer reads `~/.agent-home-name`; our clients have both the env line and the label file (migration 12-08).
+- Home-only helpers (private): `agent-home/scripts/recall/canon_find.py`, `canon_graph.py`.

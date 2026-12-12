@@ -92,3 +92,6 @@ new variables/flags/settings as they ship and describes behaviour the binary sca
   an accepted candidate gets a def-… backlog row / Rxx line and the status here moves with it; declined rows keep their reason.
 - Seeded 2026-10-20 with C01–C21 from 2.1.290 → 2.1.304 (system-prompt-in-transcript, bash changed-files capture, compaction tool roster,
   per-agent effort/compaction window, Read allow_large, 529/usage-limit retry levers, fail-closed hooks, tool-description byte budgets, …).
+
+## Our own layer (not binary knobs)
+What WE added around Claude Code — hooks, session crons, settings we set, MCP servers, the recall chain (RECALL / LIBRARIAN / mid-turn), canon store, librarian — is mapped in skill **`agent-home-stack`** (generated per-machine inventory: `python3 ~/agent-home/scripts/stack-inventory.py` → `agent-home/skills/agent-home-stack/reference/inventory-<machine>.md`, append-only ledger beside it). This skill stays the map of what the BINARY reads; when one of our hooks depends on a knob listed here, the inventory names the hook and this skill explains the knob.

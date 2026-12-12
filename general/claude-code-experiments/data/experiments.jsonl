@@ -300,3 +300,111 @@
 {"event": "experiment_started", "experimentId": "cai_giggly_dream", "features": {"tengu_swift_lynx": {"claimLinkIncludesOrganization": true, "desktopPath": "/claude-code-desktop/claim-credit", "endpoint": "/v1/code/promo/cloud_credit", "ide": {"buttonLabel": "Get started", "text": "While you wait, start a new cloud session with a $250 credit"}, "limitWall": {"claimPageLine": "Get started with your $250 cloud session credit", "label": "While you wait, start a new cloud session with a $250 credit", "noticeLine": "While you wait, start a new cloud session with a $250 credit"}, "startup": {"buttonLabel": "Get started", "claimPageLine": "Get started with your $250 cloud session credit", "text": "You've been granted a $250 bonus credit for cloud sessions, on top of your plan limits"}, "version": 2, "webPath": "/code/claim-credit"}}, "source": "backup:.claude.json.backup.1796654973014", "ts": "2026-12-07T15:05:54Z", "variationId": 1, "version": "2.1.337"}
 {"event": "experiment_started", "experimentId": "tengu_typed_trinket_experiment", "features": {"tengu_typed_trinket": 2}, "source": "backup:.claude.json.backup.1796654973014", "ts": "2026-12-07T15:05:54Z", "variationId": 1, "version": "2.1.337"}
 {"event": "experiment_started", "experimentId": "ultrareview_cli_nudges", "features": {"tengu_ultrareview_awareness": {"post_commit": true, "prose_pointer": true, "slash_menu": true, "startup_tip": true}}, "source": "backup:.claude.json.backup.1796654973014", "ts": "2026-12-07T15:05:54Z", "variationId": 1, "version": "2.1.337"}
+{"event": "experiment_ended", "experimentId": "cai_giggly_dream", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "precomputed-compaction-v7", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_amber_prism", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_clever_orbit_experiment", "last_variationId": 0, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_dazzling_platypus_experiment", "last_variationId": 0, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_flint_harbor", "last_variationId": 0, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_keen_pudding_experiment", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_mcp_subagent_prompt-public", "last_variationId": 0, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_gray_experiment", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_melody_experiment", "last_variationId": 0, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_plank_river_frost", "last_variationId": 0, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_radiant_fox_experiment", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_typed_trinket_experiment", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_ended", "experimentId": "ultrareview_cli_nudges", "last_variationId": 1, "ts": "2026-12-08T23:49:25Z", "version": null}
+{"event": "experiment_resumed", "experimentId": "precomputed-compaction-v7", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_amber_prism", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_clever_orbit_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_dazzling_platypus_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_flint_harbor", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_keen_pudding_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_mcp_subagent_prompt-public", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_gray_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_melody_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_plank_river_frost", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_radiant_fox_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "cai_giggly_dream", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_typed_trinket_experiment", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "ultrareview_cli_nudges", "ts": "2026-12-09T09:13:57Z", "version": "2.1.337"}
+{"event": "experiment_ended", "experimentId": "cai_giggly_dream", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "precomputed-compaction-v7", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_amber_prism", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_clever_orbit_experiment", "last_variationId": 0, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_dazzling_platypus_experiment", "last_variationId": 0, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_flint_harbor", "last_variationId": 0, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_keen_pudding_experiment", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_mcp_subagent_prompt-public", "last_variationId": 0, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_gray_experiment", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_melody_experiment", "last_variationId": 0, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_plank_river_frost", "last_variationId": 0, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_radiant_fox_experiment", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "tengu_typed_trinket_experiment", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_ended", "experimentId": "ultrareview_cli_nudges", "last_variationId": 1, "ts": "2026-12-09T15:03:21Z", "version": null}
+{"event": "experiment_resumed", "experimentId": "precomputed-compaction-v7", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_amber_prism", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_clever_orbit_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_dazzling_platypus_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_flint_harbor", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_keen_pudding_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_mcp_subagent_prompt-public", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_gray_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_melody_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_plank_river_frost", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_radiant_fox_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "cai_giggly_dream", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "tengu_typed_trinket_experiment", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_resumed", "experimentId": "ultrareview_cli_nudges", "ts": "2026-12-09T22:53:16Z", "version": "2.1.337"}
+{"event": "experiment_ended", "experimentId": "cai_giggly_dream", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "precomputed-compaction-v7", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_amber_prism", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_clever_orbit_experiment", "last_variationId": 0, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_dazzling_platypus_experiment", "last_variationId": 0, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_keen_pudding_experiment", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mcp_subagent_prompt-public", "last_variationId": 0, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_gray_experiment", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_melody_experiment", "last_variationId": 0, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_plank_river_frost", "last_variationId": 0, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_radiant_fox_experiment", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_typed_trinket_experiment", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "ultrareview_cli_nudges", "last_variationId": 1, "ts": "2026-12-10T20:26:24Z", "version": "0.118.1"}
+{"event": "experiment_resumed", "experimentId": "precomputed-compaction-v7", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_amber_prism", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_clever_orbit_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_dazzling_platypus_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_keen_pudding_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_mcp_subagent_prompt-public", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_gray_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_melody_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_plank_river_frost", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_radiant_fox_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "cai_giggly_dream", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_typed_trinket_experiment", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "ultrareview_cli_nudges", "ts": "2026-12-11T00:42:55Z", "version": "2.1.341"}
+{"event": "experiment_ended", "experimentId": "cai_giggly_dream", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "precomputed-compaction-v7", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_amber_prism", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_clever_orbit_experiment", "last_variationId": 0, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_dazzling_platypus_experiment", "last_variationId": 0, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_keen_pudding_experiment", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mcp_subagent_prompt-public", "last_variationId": 0, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_gray_experiment", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_mossy_melody_experiment", "last_variationId": 0, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_plank_river_frost", "last_variationId": 0, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_radiant_fox_experiment", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "tengu_typed_trinket_experiment", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_ended", "experimentId": "ultrareview_cli_nudges", "last_variationId": 1, "ts": "2026-12-11T01:55:36Z", "version": "0.118.1"}
+{"event": "experiment_resumed", "experimentId": "precomputed-compaction-v7", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_amber_prism", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_clever_orbit_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_dazzling_platypus_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_keen_pudding_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_mcp_subagent_prompt-public", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_gray_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_mossy_melody_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_plank_river_frost", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_radiant_fox_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "cai_giggly_dream", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "tengu_typed_trinket_experiment", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
+{"event": "experiment_resumed", "experimentId": "ultrareview_cli_nudges", "ts": "2026-12-11T14:19:14Z", "version": "2.1.341"}
