@@ -1,8 +1,8 @@
 {
- "cache_at": 1794523185438,
+ "cache_at": 1794623962092,
  "experiments": {
   "cai_giggly_dream": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "cai_giggly_dream",
    "features": {
@@ -32,14 +32,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "precomputed-compaction-v7": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "precomputed-compaction-v7",
    "features": {
@@ -63,14 +63,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "tengu_amber_prism": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_amber_prism",
    "features": {
@@ -80,14 +80,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "tengu_clever_orbit_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_clever_orbit_experiment",
    "features": {
@@ -97,14 +97,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 0
   },
   "tengu_dazzling_platypus_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_dazzling_platypus_experiment",
    "features": {
@@ -114,10 +114,10 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 0
   },
   "tengu_flint_harbor": {
@@ -131,14 +131,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T16:28:43Z",
-   "last_seen_cache_at": 1794523185438,
-   "last_seen_version": "0.118.1",
+   "last_seen_at": "2026-12-16T14:17:39Z",
+   "last_seen_cache_at": 1794623962092,
+   "last_seen_version": "2.1.348",
    "status": "active",
    "variationId": 0
   },
   "tengu_keen_pudding_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_keen_pudding_experiment",
    "features": {
@@ -148,14 +148,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "tengu_mcp_subagent_prompt-public": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_mcp_subagent_prompt-public",
    "features": {
@@ -165,14 +165,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 0
   },
   "tengu_mossy_gray_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_mossy_gray_experiment",
    "features": {
@@ -182,14 +182,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "tengu_mossy_melody_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_mossy_melody_experiment",
    "features": {
@@ -199,14 +199,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 0
   },
   "tengu_plank_river_frost": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_plank_river_frost",
    "features": {
@@ -216,14 +216,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 0
   },
   "tengu_radiant_fox_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_radiant_fox_experiment",
    "features": {
@@ -233,14 +233,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "tengu_typed_trinket_experiment": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "tengu_typed_trinket_experiment",
    "features": {
@@ -250,14 +250,14 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   },
   "ultrareview_cli_nudges": {
-   "ended_at": "2026-12-12T16:28:43Z",
+   "ended_at": "2026-12-16T14:08:44Z",
    "ended_cache_at": 1794523185438,
    "experimentId": "ultrareview_cli_nudges",
    "features": {
@@ -272,10 +272,10 @@
    "first_seen_cache_at": 1794623962092,
    "first_seen_version": "2.1.337",
    "history": [],
-   "last_seen_at": "2026-12-12T15:19:58Z",
+   "last_seen_at": "2026-12-16T14:17:39Z",
    "last_seen_cache_at": 1794623962092,
-   "last_seen_version": "2.1.346",
-   "status": "past",
+   "last_seen_version": "2.1.348",
+   "status": "active",
    "variationId": 1
   }
  }

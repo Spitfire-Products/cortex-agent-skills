@@ -28,8 +28,8 @@ Every skill directory found in the workspace and what happened to it.
 | general | `assemble-skills` | `.claude/skills/assemble-skills` | 9 KB |
 | general | `best-of-n` | `omniclaude-v4/.cortex/skills/best-of-n` | 3 KB |
 | general | `canon-store` | `.claude/skills/canon-store` | 20 KB |
-| general | `claude-code-experiments` | `.claude/skills/claude-code-experiments` | 131 KB |
-| general | `claude-code-variables` | `.claude/skills/claude-code-variables` | 32399 KB |
+| general | `claude-code-experiments` | `.claude/skills/claude-code-experiments` | 154 KB |
+| general | `claude-code-variables` | `.claude/skills/claude-code-variables` | 31327 KB |
 | general | `execute` | `.claude/skills/execute` | 9 KB |
 | general | `grounded-research` | `.claude/skills/grounded-research` | 3 KB |
 | general | `huggingface-spaces` | `.claude/skills/huggingface-spaces` | 91 KB |
@@ -48,7 +48,7 @@ Every skill directory found in the workspace and what happened to it.
 | general | `spot-gpu-compute` | `.claude/skills/spot-gpu-compute` | 25 KB |
 | general | `team-plan` | `.claude/skills/team-plan` | 5 KB |
 | general | `train` | `.claude/skills/train` | 8 KB |
-| general | `vast-compute` | `.claude/skills/vast-compute` | 20 KB |
+| general | `vast-compute` | `.claude/skills/vast-compute` | 23 KB |
 | general | `vastai` | `.agents/skills/vastai` | 1025 KB |
 
 ## Held back (not exported until approved)
