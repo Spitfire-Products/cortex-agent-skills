@@ -53,7 +53,14 @@ kills manual /compact too. Settings keys the code reads AFTER a flag still overr
       --summary "<≤25 words, from code you read>" --confidence <high|med|low> [--by operator|agent]
   ```
 - Other commands: `ccv.py status` (counts + pending), `ccv.py update` (force a full rescan now), `ccv.py regen` (rebuild reference files),
-  `ccv.py check --no-spawn` (dry hook path). Log: `/tmp/claude-code-variables.log`. Env overrides: `CCV_BINARY`, `CCV_CONFIG_JSON`.
+  `ccv.py check --no-spawn` (dry hook path). Log: `/tmp/claude-code-variables.log`. Env overrides: `CCV_BINARY`, `CCV_CONFIG_JSON`, `CCV_OUT_DIR`.
+- **Where the scan writes (2026-12-19):** every machine scans ITS OWN binary, so the outputs are per-machine state. On the agent-home `home`
+  machine (and on a machine without agent-home) they sit in this skill folder (`data/`, `reference/`), which `sync.py` publishes. On every
+  other agent-home machine they sit under `~/.agent-home-local/ccv/claude-code-variables/{data,reference}` (and `…/claude-code-experiments/…`),
+  never inside the repo: two machines writing the same tracked files made the git pull stop in a rebase and left conflict markers.
+  `ccv.py where` prints the folders; the SessionStart notice names the absolute `NOTICE.md` to read. A client's first run seeds its folder from
+  home's published copy, and an item home already investigated keeps home's summary. `mark` / `changelog-triaged` on a client therefore
+  record into that client's own copy; home's published copy is the shared reference (read it for items home has investigated).
 
 ## Rules
 1. The ledger is append-only: never edit or delete lines in `data/inventory.jsonl`; corrections are new `investigated` rows (`mark` again).

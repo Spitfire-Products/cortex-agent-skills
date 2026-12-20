@@ -1,4 +1,4 @@
-# SCAN ANOMALY 2.1.352: would add 0 and deprecate 4345 of 4349 items — refusing to write the ledger. Inspect the scanner (scripts/ccv.py scan_binary) and re-run with `update --force` only if the delta is real.
+# SCAN ANOMALY 2.1.353: would add 0 and deprecate 4345 of 4349 items — refusing to write the ledger. Inspect the scanner (scripts/ccv.py scan_binary) and re-run with `update --force` only if the delta is real.
 
 sample added: []
 

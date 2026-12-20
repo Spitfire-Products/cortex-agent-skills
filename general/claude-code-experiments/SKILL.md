@@ -14,6 +14,8 @@ description: Active, past and candidate A/B experiments that Anthropic runs on t
 
 Generated and updated by `.claude/skills/claude-code-variables/scripts/ccv.py` (shared scanner) via the SessionStart hook
 `.claude/hooks/claude-code-variables-watch.py`. Force a refresh: `python3 .claude/skills/claude-code-variables/scripts/ccv.py update`.
+On an agent-home machine other than `home` these files live under `~/.agent-home-local/ccv/claude-code-experiments/` (this machine's own enrollment; `ccv.py where` prints it),
+not in the repo — see the variables skill, "Where the scan writes".
 
 ## What an experiment IS here (and what cannot be known)
 - Enrollment arrives in Claude Code's remote-eval payload and is cached as `cachedExperimentData` in `.claude.json`:

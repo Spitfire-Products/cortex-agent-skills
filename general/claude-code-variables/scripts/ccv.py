@@ -21,14 +21,30 @@ Sub-commands:
 
 Env: CCV_BINARY (override binary path), CCV_CONFIG_JSON (override .claude.json path), CCV_LOG (log path).
 """
-import json, os, re, sys, time, glob, hashlib, subprocess, collections, datetime
+import json, os, re, sys, time, glob, hashlib, subprocess, collections, datetime, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)                                   # .claude/skills/claude-code-variables
 SKILLS_ROOT = os.path.dirname(SKILL)
 EXP_SKILL = os.path.join(SKILLS_ROOT, "claude-code-experiments")
-DATA = os.path.join(SKILL, "data"); REF = os.path.join(SKILL, "reference")
-EXP_DATA = os.path.join(EXP_SKILL, "data"); EXP_REF = os.path.join(EXP_SKILL, "reference")
+# WHERE THE SCAN WRITES (2026-12-19). Every machine runs this scan for its OWN binary, so its outputs are per-machine state, not shared state:
+# when two machines wrote the same tracked files, the git pull stopped in a rebase / left conflict markers (field report, two clients).
+# agent-home role `home` (and a machine without agent-home) writes into the skill folder, which sync.py publishes; any other agent-home
+# machine writes under ~/.agent-home-local/ccv/<skill>/{data,reference}, never inside the repo. CCV_OUT_DIR forces a location.
+# Readers: `ccv.py where` prints the folder; the hook notice names it. Home's published copy (skill folder) seeds a client's first run.
+def _agent_home_role():
+    try: return open(os.path.join(os.path.expanduser("~"), ".agent-home-role")).read().strip()
+    except Exception: return ""
+LOCAL_OUT = os.environ.get("CCV_OUT_DIR") or (os.path.join(os.path.expanduser("~"), ".agent-home-local", "ccv") if _agent_home_role() not in ("", "home") else "")
+if LOCAL_OUT:
+    DATA = os.path.join(LOCAL_OUT, "claude-code-variables", "data"); REF = os.path.join(LOCAL_OUT, "claude-code-variables", "reference")
+    EXP_DATA = os.path.join(LOCAL_OUT, "claude-code-experiments", "data"); EXP_REF = os.path.join(LOCAL_OUT, "claude-code-experiments", "reference")
+else:
+    DATA = os.path.join(SKILL, "data"); REF = os.path.join(SKILL, "reference")
+    EXP_DATA = os.path.join(EXP_SKILL, "data"); EXP_REF = os.path.join(EXP_SKILL, "reference")
+def shown(path, rel):
+    """What a notice tells the reader to open: the absolute local path on a machine that keeps its own copy, else the skill-relative one."""
+    return path if LOCAL_OUT else rel
 LEDGER = os.path.join(DATA, "inventory.jsonl"); STATE = os.path.join(DATA, "state.json")
 EXP_LEDGER = os.path.join(EXP_DATA, "experiments.jsonl"); EXP_STATE = os.path.join(EXP_DATA, "state.json")
 NOTICE = os.path.join(REF, "NOTICE.md")
@@ -38,7 +54,7 @@ NOTICE = os.path.join(REF, "NOTICE.md")
 CHANGELOG_URL = os.environ.get("CCV_CHANGELOG_URL", "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md")
 CL_CACHE = os.path.join(DATA, "changelog.md"); CL_STATE = os.path.join(DATA, "changelog-state.json")
 CL_LEDGER = os.path.join(DATA, "changelog.jsonl"); CL_REF = os.path.join(REF, "changelog.md")
-CANDIDATES = os.path.join(os.path.dirname(REF), "library", "CANDIDATES.md")
+CANDIDATES = os.path.join(SKILL, "library", "CANDIDATES.md")      # hand-curated, shared
 CL_KEYWORDS = ("tool", "hook", "agent", "subagent", "memory", "compact", "context", "cache", "sandbox", "permission", "mcp", "effort",
                "thinking", "prompt", "skill", "plugin", "session", "resume", "diff", "bash", "worktree", "checkpoint", "rewind", "transcript",
                "token", "model", "stream", "retry", "timeout", "background", "monitor", "cron", "schedule", "auto mode", "auto-mode", "env", "setting")
@@ -522,6 +538,43 @@ def regen(state, exp):
     open(os.path.join(EXP_REF, "experiments.md"), "w").write("\n".join(out) + "\n")
 
 
+def seed_local():
+    """First run on a machine that keeps its own copy: start from home's published copy (a missing file only, never an overwrite)."""
+    if not LOCAL_OUT: return
+    for src, dst in ((os.path.join(SKILL, "data"), DATA), (os.path.join(SKILL, "reference"), REF),
+                     (os.path.join(EXP_SKILL, "data"), EXP_DATA), (os.path.join(EXP_SKILL, "reference"), EXP_REF)):
+        if not os.path.isdir(src): continue
+        os.makedirs(dst, exist_ok=True)
+        for fn in os.listdir(src):
+            s_, d_ = os.path.join(src, fn), os.path.join(dst, fn)
+            if fn in (".lock", "SCAN-ANOMALY.md") or fn.endswith((".agent-home-conflict", ".tmp")) or not os.path.isfile(s_) or os.path.exists(d_): continue
+            try:
+                tmp = f"{d_}.seed{os.getpid()}"
+                if fn.endswith(".jsonl"):      # a ledger that once got git conflict markers committed: keep the records, drop the marker lines
+                    with open(s_, encoding="utf-8", errors="replace") as fi, open(tmp, "w", encoding="utf-8") as fo:
+                        for ln in fi:
+                            if not (ln.startswith("<<<<<<< ") or ln.startswith(">>>>>>> ") or ln.rstrip("\n") == "======="): fo.write(ln)
+                else:
+                    with open(s_, "rb") as fi: head = fi.read()
+                    if re.search(rb"^(<<<<<<< |>>>>>>> )", head, re.M): continue      # a generated file with markers in it: the next scan regenerates it
+                    shutil.copy2(s_, tmp)
+                os.replace(tmp, d_)
+            except OSError: pass
+
+def inherit_shared(state):
+    """A client's scan finds items home may already have investigated: take home's summary instead of listing them as pending here too."""
+    sh = jload(os.path.join(SKILL, "data", "state.json"), {}).get("items", {}); n = 0
+    for k, it in state["items"].items():
+        h = sh.get(k)
+        if it.get("status") == "new" and h and h.get("status") == "investigated" and h.get("summary"):
+            for f in ("category", "summary", "confidence"): it[f] = h.get(f, it.get(f, ""))
+            it["status"] = "investigated"; it["investigated_at"] = now_iso(); it["investigated_by"] = "inherited from home's published ledger"; n += 1
+    return n
+
+def cmd_where(args):
+    print(json.dumps({"mode": "local copy (agent-home client)" if LOCAL_OUT else "shared skill folder (home / standalone)", "data": DATA, "reference": REF,
+                      "notice": NOTICE, "experiments_data": EXP_DATA, "experiments_reference": EXP_REF}, indent=1)); return 0
+
 # ------------------------------------------------------------------------------------------------------------- commands
 def cmd_update(args):
     path = binary_path()
@@ -546,6 +599,9 @@ def cmd_update(args):
             except Exception: pass
             return 3
     summ = apply_scan(state, items, version, sha, cache)
+    if LOCAL_OUT:
+        try: inh = inherit_shared(state); log(f"inherited {inh} investigated summaries from home's published ledger") if inh else None
+        except Exception as e: log(f"inherit_shared failed: {e}")
     if first: n = seed_experiment_history(exp, version); log(f"seeded experiments from {n} backups")
     apply_experiments(exp, cache, version)
     jdump(STATE, state); jdump(EXP_STATE, exp); regen(state, exp)
@@ -567,14 +623,14 @@ def cmd_check(args):
         changed = True
         if "--no-spawn" not in args:
             subprocess.Popen([sys.executable, os.path.abspath(__file__), "update"], stdout=open(LOG, "a"), stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)
-        notes.append(f"CLAUDE CODE BINARY CHANGED {state['last_scanned_version']} → {version}: the variables/experiments scan is running in the background (~1 min, log {LOG}); new items will appear in reference/NOTICE.md and be announced at the next session start.")
+        notes.append(f"CLAUDE CODE BINARY CHANGED {state['last_scanned_version']} → {version}: the variables/experiments scan is running in the background (~1 min, log {LOG}); new items will appear in {shown(NOTICE, 'reference/NOTICE.md')} and be announced at the next session start.")
     cache = read_cache()
     if state.get("last_scanned_version") is not None:
         vc = apply_cache(state, cache, version); ec = apply_experiments(exp, cache, version)
         if vc or ec:
             jdump(STATE, state); jdump(EXP_STATE, exp); regen(state, exp)
             if vc: notes.append(f"{len(vc)} remote flag value(s) changed since last session: " + ", ".join(f"{n}: {json.dumps(o and o.get('value'))[:30]}→{json.dumps(w and w.get('value'))[:30]}" for n, o, w in vc[:6]) + (" …" if len(vc) > 6 else ""))
-            if ec: notes.append("experiments changed: " + ", ".join(f"{a} {e}" for a, e in ec) + " (see claude-code-experiments/reference/experiments.md)")
+            if ec: notes.append("experiments changed: " + ", ".join(f"{a} {e}" for a, e in ec) + f" (see {shown(os.path.join(EXP_REF, 'experiments.md'), 'claude-code-experiments/reference/experiments.md')})")
     try:
         cl = load_cl_state(); stale = True
         if cl.get("fetched_at"):
@@ -583,12 +639,12 @@ def cmd_check(args):
         if stale and "--no-spawn" not in args:
             subprocess.Popen([sys.executable, os.path.abspath(__file__), "changelog"], stdout=open(LOG, "a"), stderr=subprocess.STDOUT, start_new_session=True, close_fds=True)
         unt = [v for v, r in cl.get("versions", {}).items() if not r.get("triaged")]
-        if unt: notes.append(f"{len(unt)} Claude Code changelog version(s) untriaged for library candidates (newest {sorted(unt, key=_vtuple)[-1]}): see reference/changelog.md + library/CANDIDATES.md.")
+        if unt: notes.append(f"{len(unt)} Claude Code changelog version(s) untriaged for library candidates (newest {sorted(unt, key=_vtuple)[-1]}): see {shown(CL_REF, 'reference/changelog.md')} + library/CANDIDATES.md.")
     except Exception: pass
     pending = [i for i in state["items"].values() if i["status"] == "new"]
     if pending:
         kinds = collections.Counter(i["kind"] for i in pending)
-        notes.append(f"{len(pending)} Claude Code item(s) await investigation ({', '.join(f'{v} {k}' for k, v in kinds.items())}): load skill `claude-code-variables`, read reference/NOTICE.md, summarise each and record it with `ccv.py mark`, then tell the operator what they are.")
+        notes.append(f"{len(pending)} Claude Code item(s) await investigation ({', '.join(f'{v} {k}' for k, v in kinds.items())}): load skill `claude-code-variables`, read {shown(NOTICE, 'reference/NOTICE.md')}, summarise each and record it with `ccv.py mark`, then tell the operator what they are.")
     out = {"version": version, "last_scanned_version": state.get("last_scanned_version"), "changed": changed, "pending": len(pending), "notice": " ".join(notes)}
     print(json.dumps(out)); return 0
 
@@ -657,5 +713,7 @@ def locked(fn):
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"; rest = sys.argv[2:]
-    table = {"update": locked(cmd_update), "check": locked(cmd_check), "mark": locked(cmd_mark), "regen": locked(cmd_regen), "status": cmd_status, "changelog": locked(cmd_changelog), "changelog-triaged": locked(cmd_changelog_triaged), "seed-tsv": locked(cmd_seed_tsv)}
+    try: seed_local()
+    except Exception as e: log(f"seed_local failed: {e}")
+    table = {"update": locked(cmd_update), "check": locked(cmd_check), "mark": locked(cmd_mark), "regen": locked(cmd_regen), "status": cmd_status, "where": cmd_where, "changelog": locked(cmd_changelog), "changelog-triaged": locked(cmd_changelog_triaged), "seed-tsv": locked(cmd_seed_tsv)}
     sys.exit(table.get(cmd, cmd_status)(rest))
